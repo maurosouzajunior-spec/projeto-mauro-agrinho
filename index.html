@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Água Viva – Desperdício de Água no Brasil</title>
+<meta name="description" content="Site sobre desperdício de água no Brasil. Dados, causas, consequências e como agir para preservar esse recurso vital.">
+
+<!-- Skip link & accessibility -->
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background: #003f88;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 0 0 8px 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    z-index: 9999;
+    text-decoration: none;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 18px; }
+
+  /* ── TOKENS ── */
+  :root {
+    --deep:    #011627;
+    --ocean:   #003f88;
+    --mid:     #0077b6;
+    --sky:     #00b4d8;
+    --foam:    #90e0ef;
+    --pale:    #caf0f8;
+    --accent:  #f7c948;
+    --danger:  #e63946;
+    --white:   #f8fdff;
+    --text:    #e8f4f8;
+    --muted:   #8ac4d0;
+    --sans: 'DM Sans', 'Segoe UI', sans-serif;
+    --display: 'Playfair Display', Georgia, serif;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  }
+
+  /* ── BASE ── */
+  body {
+    font-family: var(--sans);
+    background: var(--deep);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  a { color: var(--foam); text-underline-offset: 3px; }
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  img { display: block; max-width: 100%; }
+
+  /* ── FONTS ── */
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap');
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(1,22,39,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,180,216,0.18);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--foam);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a:focus { color: var(--foam); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(0,119,182,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,180,216,0.18) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* animated waves */
+  .waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px; overflow: hidden;
+  }
+  .waves svg { width: 200%; animation: wave-move 8s linear infinite; }
+  @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(247,201,72,0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 820px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--sky);
+    display: block;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--mid);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover, .btn-primary:focus { background: var(--sky); transform: translateY(-2px); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: .5rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 680px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── STATS ── */
+  #dados { background: rgba(0,63,136,0.12); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .stat-card {
+    background: rgba(0,119,182,0.15);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .stat-card:hover { border-color: var(--sky); transform: translateY(-4px); }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--foam);
+    line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.9rem; color: var(--muted); }
+
+  /* ── CAUSAS ── */
+  .causas-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .causa-item {
+    display: flex; gap: 1.2rem;
+    background: rgba(0,180,216,0.07);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color .2s;
+  }
+  .causa-item:hover { border-color: var(--sky); }
+  .causa-icon {
+    font-size: 2rem;
+    min-width: 48px;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 2px;
+    aria-hidden: true;
+  }
+  .causa-title {
+    font-weight: 700;
+    color: var(--foam);
+    margin-bottom: .3rem;
+    font-size: 1rem;
+  }
+  .causa-desc { font-size: 0.9rem; color: var(--muted); }
+
+  /* ── IMPACTO ── */
+  #impacto { background: rgba(230,57,70,0.06); border-top: 1px solid rgba(230,57,70,0.15); border-bottom: 1px solid rgba(230,57,70,0.15); }
+  .impacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .impacto-visual {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: rgba(0,63,136,0.2);
+    border: 1px solid rgba(0,180,216,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .water-meter {
+    width: 160px; height: 200px;
+    border: 3px solid var(--mid);
+    border-radius: 80px 80px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(0,0,0,0.3);
+  }
+  .water-fill {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 0%;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--ocean) 100%);
+    transition: height 1.5s ease;
+    border-radius: 0 0 17px 17px;
+  }
+  .water-meter-label {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--white);
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  .impacto-points { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .impacto-points li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    font-size: 0.95rem; color: var(--text);
+  }
+  .impacto-points li::before {
+    content: '▲';
+    color: var(--danger);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .impacto-points strong { color: var(--foam); }
+
+  /* ── DICAS ── */
+  #dicas { }
+  .dicas-tabs { display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid rgba(0,180,216,0.3);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: all .2s;
+  }
+  .tab-btn:hover, .tab-btn:focus { border-color: var(--sky); color: var(--foam); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--mid);
+    border-color: var(--mid);
+    color: var(--white);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .dica-card {
+    background: rgba(0,119,182,0.1);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .dica-card:hover { border-color: var(--foam); transform: translateY(-3px); }
+  .dica-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: rgba(0,180,216,0.25);
+    line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .dica-title { font-weight: 700; color: var(--foam); margin-bottom: .4rem; }
+  .dica-text { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── QUIZ ── */
+  #quiz { background: rgba(0,63,136,0.12); }
+  .quiz-box {
+    background: rgba(0,119,182,0.12);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .quiz-q {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: .8rem; }
+  .quiz-opt {
+    padding: 14px 20px;
+    border: 1px solid rgba(0,180,216,0.25);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: var(--sans);
+    cursor: pointer;
+    text-align: left;
+    transition: all .2s;
+  }
+  .quiz-opt:hover, .quiz-opt:focus { border-color: var(--sky); background: rgba(0,180,216,0.1); }
+  .quiz-opt.correct { background: rgba(0,180,216,0.2); border-color: var(--sky); color: var(--foam); }
+  .quiz-opt.wrong { background: rgba(230,57,70,0.15); border-color: var(--danger); color: #f99; }
+  .quiz-feedback {
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(0,180,216,0.15); color: var(--foam); border: 1px solid var(--sky); }
+  .quiz-feedback.err { background: rgba(230,57,70,0.12); color: #f99; border: 1px solid var(--danger); }
+  .quiz-next {
+    margin-top: 1.2rem;
+    display: none;
+  }
+  .quiz-next.show { display: block; }
+  .quiz-progress {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .quiz-score-box {
+    text-align: center;
+    display: none;
+  }
+  .quiz-score-box.show { display: block; }
+  .quiz-score-num {
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--foam);
+  }
+
+  /* ── CTA ── */
+  #agir {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,63,136,0.4) 0%, rgba(0,23,39,0.6) 100%);
+    border-top: 1px solid rgba(0,180,216,0.15);
+  }
+  .cta-cards {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; margin-top: 2.5rem;
+  }
+  .cta-card {
+    background: rgba(0,119,182,0.15);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.8rem;
+    flex: 1 1 200px;
+    max-width: 260px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all .2s;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    text-align: center;
+  }
+  .cta-card:hover, .cta-card:focus { border-color: var(--sky); background: rgba(0,180,216,0.12); transform: translateY(-4px); }
+  .cta-card-icon { font-size: 2rem; }
+  .cta-card-title { font-weight: 700; color: var(--foam); font-size: 0.95rem; }
+  .cta-card-sub { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid rgba(0,180,216,0.1);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+
+  /* ── ACCESSIBILITY TOOLBAR ── */
+  .a11y-bar {
+    position: fixed;
+    right: 1rem; top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .a11y-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,180,216,0.4);
+    background: rgba(1,22,39,0.9);
+    color: var(--foam);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+    backdrop-filter: blur(8px);
+  }
+  .a11y-btn:hover, .a11y-btn:focus { border-color: var(--sky); background: rgba(0,63,136,0.8); }
+  .a11y-btn[aria-pressed="true"] { background: var(--mid); border-color: var(--foam); }
+
+  /* ── HIGH CONTRAST MODE ── */
+  body.high-contrast {
+    --deep:  #000;
+    --text:  #fff;
+    --muted: #ddd;
+    --mid:   #005bbb;
+    --sky:   #00cfff;
+    --foam:  #a0f0ff;
+    background: #000;
+  }
+  body.high-contrast .stat-card,
+  body.high-contrast .causa-item,
+  body.high-contrast .dica-card,
+  body.high-contrast .quiz-box {
+    border-width: 2px;
+    border-color: var(--sky);
+  }
+
+  /* ── DYSLEXIA FONT ── */
+  body.dyslexia-mode { font-family: 'Comic Sans MS', 'Comic Sans', cursive; letter-spacing: .04em; line-height: 2; }
+
+  /* ── LARGE TEXT ── */
+  body.large-text { font-size: 22px; }
+
+  /* ── REDUCE MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    .waves svg { animation: none; }
+    * { transition: none !important; }
+  }
+  body.reduce-motion .waves svg { animation: none; }
+  body.reduce-motion * { transition: none !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .impacto-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .a11y-bar { right: .5rem; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Skip to main content -->
+<a href="#main" class="skip-link">Pular para o conteúdo principal</a>
+
+<!-- Accessibility toolbar -->
+<aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
+  <button class="a11y-btn" id="btn-contrast" aria-pressed="false" aria-label="Ativar alto contraste" title="Alto contraste">
+    ◑
+  </button>
+  <button class="a11y-btn" id="btn-font-up" aria-label="Aumentar tamanho do texto" title="Texto maior">
+    A+
+  </button>
+  <button class="a11y-btn" id="btn-font-down" aria-label="Diminuir tamanho do texto" title="Texto menor">
+    A−
+  </button>
+  <button class="a11y-btn" id="btn-dyslexia" aria-pressed="false" aria-label="Fonte para dislexia" title="Fonte dislexia">
+    Dy
+  </button>
+  <button class="a11y-btn" id="btn-motion" aria-pressed="false" aria-label="Reduzir animações" title="Menos animação">
+    ⏸
+  </button>
+</aside>
+
+<!-- Navigation -->
+<nav role="navigation" aria-label="Navegação principal">
+  <a href="#main" class="nav-brand" aria-label="Água Viva – Página inicial">
+    💧 <span>Água</span>Viva
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#dados">Dados</a></li>
+    <li><a href="#causas">Causas</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#dicas">O que fazer</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#agir">Agir</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="hero-tag" aria-hidden="true">🌊 Urgência ambiental</div>
+    <h1>
+      O Brasil desperdiça
+      <em>26% de toda a água</em>
+      tratada todo ano.
+    </h1>
+    <p>Enquanto milhões sofrem com escassez, torneiras pingando e canos quebrados desperdiçam um recurso que não pode esperar. Conheça os dados. Entenda as causas. Aja agora.</p>
+    <a href="#dados" class="btn-primary" aria-label="Ver dados sobre desperdício de água">
+      Ver os dados ↓
+    </a>
+    <!-- Animated waves decoration -->
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="80">
+        <path d="M0,40 C180,0 360,80 540,40 C720,0 900,80 1080,40 C1260,0 1440,80 1440,40 L1440,80 L0,80 Z" fill="rgba(0,119,182,0.25)"/>
+        <path d="M0,55 C200,20 400,80 600,50 C800,20 1000,75 1200,50 C1300,38 1380,60 1440,55 L1440,80 L0,80 Z" fill="rgba(0,119,182,0.15)"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- DADOS -->
+  <section id="dados" aria-labelledby="dados-title">
+    <div class="container">
+      <p class="section-label">Números que assustam</p>
+      <h2 class="section-title" id="dados-title">O desperdício em números</h2>
+      <p class="section-lead">Dados do SNIS, ANA e IBGE revelam a dimensão do problema hídrico no Brasil e no mundo.</p>
+      <div class="stats-grid" role="list">
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="26 por cento">26<span>%</span></div>
+          <p class="stat-label">da água tratada é perdida antes de chegar às casas (SNIS 2022)</p>
+        </article>
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="9 bilhões">9<span>bi</span></div>
+          <p class="stat-label">de litros desperdiçados por dia só no abastecimento urbano</p>
+        </article>
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="33 milhões">33<span>M</span></div>
+          <p class="stat-label">de brasileiros sem acesso a água potável de qualidade</p>
+        </article>
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="70 por cento">70<span>%</span></div>
+          <p class="stat-label">do uso da água é destinado à agricultura, com alta ineficiência de irrigação</p>
+        </article>
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="200 litros">200<span>L</span></div>
+          <p class="stat-label">é o consumo médio diário por habitante no Brasil — dobro do recomendado pela ONU</p>
+        </article>
+        <article class="stat-card" role="listitem">
+          <div class="stat-num" aria-label="5 mil litros">5<span>mil L</span></div>
+          <p class="stat-label">são necessários para produzir 1 kg de carne bovina</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSAS -->
+  <section id="causas" aria-labelledby="causas-title">
+    <div class="container">
+      <p class="section-label">Por que acontece</p>
+      <h2 class="section-title" id="causas-title">Causas do desperdício</h2>
+      <p class="section-lead">O desperdício não é culpa de uma só pessoa ou setor. É estrutural — e entender isso é o primeiro passo para mudar.</p>
+      <div class="causas-list">
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">🏗️</div>
+          <div>
+            <p class="causa-title">Infraestrutura envelhecida</p>
+            <p class="causa-desc">Canos com décadas de uso, sem manutenção adequada, causam perdas de até 50% em algumas cidades brasileiras.</p>
+          </div>
+        </article>
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">🌾</div>
+          <div>
+            <p class="causa-title">Irrigação ineficiente</p>
+            <p class="causa-desc">A agropecuária usa técnicas de aspersão e inundação que desperdiçam até 60% da água aplicada nas lavouras.</p>
+          </div>
+        </article>
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">🏠</div>
+          <div>
+            <p class="causa-title">Hábitos domésticos</p>
+            <p class="causa-desc">Torneiras abertas ao escovar dentes, banhos longos e lavagem de calçadas com mangueira somam milhões de litros diários.</p>
+          </div>
+        </article>
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">🏭</div>
+          <div>
+            <p class="causa-title">Indústria sem controle</p>
+            <p class="causa-desc">Processos industriais usam água em excesso e muitas vezes descartam-na contaminada sem tratamento adequado.</p>
+          </div>
+        </article>
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">📋</div>
+          <div>
+            <p class="causa-title">Falta de regulação efetiva</p>
+            <p class="causa-desc">Leis existem, mas a fiscalização é fraca. Multas por desperdício raramente são aplicadas com rigor.</p>
+          </div>
+        </article>
+        <article class="causa-item">
+          <div class="causa-icon" aria-hidden="true">🌡️</div>
+          <div>
+            <p class="causa-title">Mudanças climáticas</p>
+            <p class="causa-desc">Secas mais intensas e chuvas irregulares reduzem reservatórios e aumentam a pressão sobre os recursos hídricos.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section id="impacto" aria-labelledby="impacto-title">
+    <div class="container">
+      <p class="section-label">Consequências reais</p>
+      <h2 class="section-title" id="impacto-title">O que acontece quando não agimos</h2>
+      <p class="section-lead">O desperdício de água é uma crise silenciosa com consequências devastadoras para pessoas, ecossistemas e economias.</p>
+      <div class="impacto-grid">
+        <div class="impacto-visual" aria-hidden="true">
+          <div class="water-meter" id="waterMeter">
+            <div class="water-fill" id="waterFill"></div>
+            <div class="water-meter-label" id="waterLabel">0%</div>
+          </div>
+        </div>
+        <div>
+          <ul class="impacto-points" aria-label="Consequências do desperdício de água">
+            <li><span><strong>Crise sanitária:</strong> Falta de água limpa aumenta doenças como cólera, dengue e diarreia, especialmente em comunidades periféricas.</span></li>
+            <li><span><strong>Colapso agrícola:</strong> Sem irrigação sustentável, a produção de alimentos cai e os preços disparam, agravando a fome.</span></li>
+            <li><span><strong>Extinção de espécies:</strong> Rios que secam destroem ecossistemas inteiros, extinguindo peixes, plantas e toda uma cadeia alimentar.</span></li>
+            <li><span><strong>Conflitos sociais:</strong> Em regiões com escassez, disputas por água já geram conflitos. Projeções indicam guerras hídricas nas próximas décadas.</span></li>
+            <li><span><strong>Prejuízo econômico:</strong> O Brasil perde R$ 10 bilhões por ano com água desperdiçada no sistema de distribuição.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICAS -->
+  <section id="dicas" aria-labelledby="dicas-title">
+    <div class="container">
+      <p class="section-label">Soluções práticas</p>
+      <h2 class="section-title" id="dicas-title">O que você pode fazer</h2>
+      <p class="section-lead">Pequenas ações somadas fazem diferença real. Veja o que cada um pode fazer em diferentes contextos.</p>
+
+      <div class="dicas-tabs" role="tablist" aria-label="Categorias de dicas">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-casa" id="tab-casa">🏠 Em casa</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-agro" id="tab-agro">🌾 Agricultura</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-empresa" id="tab-empresa">🏢 Empresas</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-politica" id="tab-politica">📋 Políticas</button>
+      </div>
+
+      <div id="panel-casa" role="tabpanel" aria-labelledby="tab-casa" class="tab-panel active">
+        <article class="dica-card"><div class="dica-num">01</div><p class="dica-title">Feche a torneira</p><p class="dica-text">Ao escovar os dentes ou fazer a barba, fechar a torneira economiza até 12 litros por minuto.</p></article>
+        <article class="dica-card"><div class="dica-num">02</div><p class="dica-title">Banho de 5 minutos</p><p class="dica-text">Reduzir o banho de 15 para 5 minutos economiza até 90 litros por dia por pessoa.</p></article>
+        <article class="dica-card"><div class="dica-num">03</div><p class="dica-title">Conserte vazamentos</p><p class="dica-text">Uma torneira pingando perde 46 litros por dia. Um vaso sanitário com defeito pode perder até 1.000 litros.</p></article>
+        <article class="dica-card"><div class="dica-num">04</div><p class="dica-title">Reaproveite água</p><p class="dica-text">Use a água do enxágue das roupas para limpar calçadas, regar plantas e lavar o banheiro.</p></article>
+        <article class="dica-card"><div class="dica-num">05</div><p class="dica-title">Use descarga econômica</p><p class="dica-text">Acione apenas meia descarga quando possível. Vasos modernos usam 6 L em vez de 12 L.</p></article>
+        <article class="dica-card"><div class="dica-num">06</div><p class="dica-title">Regue no horário certo</p><p class="dica-text">Regar plantas cedo ou ao entardecer reduz a evaporação e economiza até 40% da água.</p></article>
+      </div>
+
+      <div id="panel-agro" role="tabpanel" aria-labelledby="tab-agro" class="tab-panel">
+        <article class="dica-card"><div class="dica-num">01</div><p class="dica-title">Irrigação por gotejamento</p><p class="dica-text">Leva água diretamente às raízes, reduzindo o desperdício em até 70% comparado à irrigação por inundação.</p></article>
+        <article class="dica-card"><div class="dica-num">02</div><p class="dica-title">Captação de chuva</p><p class="dica-text">Cisternas e sistemas de coleta de água da chuva reduzem dependência de rios e aquíferos.</p></article>
+        <article class="dica-card"><div class="dica-num">03</div><p class="dica-title">Sensores de umidade</p><p class="dica-text">Sensores no solo indicam exatamente quando e quanto irrigar, evitando desperdício por excesso.</p></article>
+        <article class="dica-card"><div class="dica-num">04</div><p class="dica-title">Cobertura morta (mulching)</p><p class="dica-text">Camadas de palha ou cascas sobre o solo reduzem a evaporação e mantém a umidade por mais tempo.</p></article>
+      </div>
+
+      <div id="panel-empresa" role="tabpanel" aria-labelledby="tab-empresa" class="tab-panel">
+        <article class="dica-card"><div class="dica-num">01</div><p class="dica-title">Auditoria hídrica</p><p class="dica-text">Mapear onde e como a água é usada identifica os maiores desperdícios e orienta investimentos.</p></article>
+        <article class="dica-card"><div class="dica-num">02</div><p class="dica-title">Reuso industrial</p><p class="dica-text">Tratar e reutilizar água no processo produtivo pode reduzir o consumo em até 80% em alguns setores.</p></article>
+        <article class="dica-card"><div class="dica-num">03</div><p class="dica-title">Torres de resfriamento eficientes</p><p class="dica-text">Sistemas modernos de resfriamento evaporativo consomem muito menos água que os tradicionais.</p></article>
+        <article class="dica-card"><div class="dica-num">04</div><p class="dica-title">Relatório e metas hídricas</p><p class="dica-text">Publicar metas de redução e acompanhá-las cria responsabilidade e engaja funcionários.</p></article>
+      </div>
+
+      <div id="panel-politica" role="tabpanel" aria-labelledby="tab-politica" class="tab-panel">
+        <article class="dica-card"><div class="dica-num">01</div><p class="dica-title">Cobrança pelo uso da água</p><p class="dica-text">Implementar tarifação justa por uso cria incentivo econômico para reduzir desperdício em todos os setores.</p></article>
+        <article class="dica-card"><div class="dica-num">02</div><p class="dica-title">Modernização de redes</p><p class="dica-text">Investir na substituição de canos antigos é o maior fator de redução de perda no sistema público.</p></article>
+        <article class="dica-card"><div class="dica-num">03</div><p class="dica-title">Educação ambiental</p><p class="dica-text">Programas escolares sobre água mudam comportamentos desde cedo e têm impacto intergeracional.</p></article>
+        <article class="dica-card"><div class="dica-num">04</div><p class="dica-title">Fiscalização e multas</p><p class="dica-text">Aplicar rigorosamente as leis já existentes sobre uso indevido e contaminação de corpos d'água.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" aria-labelledby="quiz-title">
+    <div class="container">
+      <p class="section-label">Teste seus conhecimentos</p>
+      <h2 class="section-title" id="quiz-title">Quiz da água</h2>
+      <p class="section-lead">Veja o quanto você já sabe sobre desperdício e preservação da água.</p>
+
+      <div class="quiz-box" role="region" aria-label="Quiz interativo sobre água" aria-live="polite">
+        <div id="quiz-main">
+          <p class="quiz-progress" id="quiz-progress" aria-live="polite">Pergunta 1 de 5</p>
+          <p class="quiz-q" id="quiz-question"></p>
+          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <div class="quiz-feedback" id="quiz-feedback" role="alert"></div>
+          <div class="quiz-next" id="quiz-next">
+            <button class="btn-primary" id="quiz-next-btn" style="border:none">Próxima pergunta →</button>
+          </div>
+        </div>
+        <div class="quiz-score-box" id="quiz-score" role="region" aria-live="assertive">
+          <p style="color:var(--muted); margin-bottom:.5rem">Sua pontuação</p>
+          <p class="quiz-score-num" id="quiz-score-num">0/5</p>
+          <p style="color:var(--muted); margin: .8rem 0 1.5rem;" id="quiz-score-msg"></p>
+          <button class="btn-primary" id="quiz-restart" style="border:none">Tentar novamente ↺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / AGIR -->
+  <section id="agir" aria-labelledby="agir-title">
+    <div class="container">
+      <p class="section-label">Próximos passos</p>
+      <h2 class="section-title" id="agir-title">Você pode fazer a diferença</h2>
+      <p class="section-lead" style="margin: 0 auto 1rem; text-align:center;">A água é um bem coletivo. Cada gota economizada hoje garante o futuro de quem vem depois de nós.</p>
+      <div class="cta-cards">
+        <a href="https://www.ana.gov.br" target="_blank" rel="noopener noreferrer" class="cta-card" aria-label="Visite a ANA – Agência Nacional de Águas (abre em nova aba)">
+          <span class="cta-card-icon" aria-hidden="true">🏛️</span>
+          <span class="cta-card-title">ANA – Agência Nacional de Águas</span>
+          <span class="cta-card-sub">Políticas e dados oficiais</span>
+        </a>
+        <a href="https://www.sosma.org.br" target="_blank" rel="noopener noreferrer" class="cta-card" aria-label="Visite a SOS Mata Atlântica (abre em nova aba)">
+          <span class="cta-card-icon" aria-hidden="true">🌿</span>
+          <span class="cta-card-title">SOS Mata Atlântica</span>
+          <span class="cta-card-sub">Conservação de rios e florestas</span>
+        </a>
+        <a href="https://www.akvo.org" target="_blank" rel="noopener noreferrer" class="cta-card" aria-label="Visite Akvo – tecnologia para água (abre em nova aba)">
+          <span class="cta-card-icon" aria-hidden="true">💡</span>
+          <span class="cta-card-title">Akvo</span>
+          <span class="cta-card-sub">Tecnologia para acesso à água</span>
+        </a>
+        <a href="https://www.wwf.org.br" target="_blank" rel="noopener noreferrer" class="cta-card" aria-label="Visite WWF Brasil (abre em nova aba)">
+          <span class="cta-card-icon" aria-hidden="true">🐼</span>
+          <span class="cta-card-title">WWF Brasil</span>
+          <span class="cta-card-sub">Ação climática e hídrica</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <p>💧 <strong>ÁguaViva</strong> — Site educativo sobre desperdício de água no Brasil.</p>
+  <p style="margin-top:.5rem">Fontes: SNIS 2022 · ANA · IBGE · OMS · WWF Brasil</p>
+  <p style="margin-top:.5rem"><a href="#main">Voltar ao topo ↑</a></p>
+</footer>
+
+<script>
+/* ─── ACCESSIBILITY TOOLBAR ─── */
+const btnContrast = document.getElementById('btn-contrast');
+const btnFontUp   = document.getElementById('btn-font-up');
+const btnFontDown = document.getElementById('btn-font-down');
+const btnDyslexia = document.getElementById('btn-dyslexia');
+const btnMotion   = document.getElementById('btn-motion');
+let fontSize = 18;
+
+btnContrast.addEventListener('click', () => {
+  const on = document.body.classList.toggle('high-contrast');
+  btnContrast.setAttribute('aria-pressed', on);
+  btnContrast.setAttribute('aria-label', on ? 'Desativar alto contraste' : 'Ativar alto contraste');
+});
+
+btnFontUp.addEventListener('click', () => {
+  fontSize = Math.min(fontSize + 2, 30);
+  document.documentElement.style.fontSize = fontSize + 'px';
+});
+
+btnFontDown.addEventListener('click', () => {
+  fontSize = Math.max(fontSize - 2, 14);
+  document.documentElement.style.fontSize = fontSize + 'px';
+});
+
+btnDyslexia.addEventListener('click', () => {
+  const on = document.body.classList.toggle('dyslexia-mode');
+  btnDyslexia.setAttribute('aria-pressed', on);
+  btnDyslexia.setAttribute('aria-label', on ? 'Desativar fonte dislexia' : 'Ativar fonte para dislexia');
+});
+
+btnMotion.addEventListener('click', () => {
+  const on = document.body.classList.toggle('reduce-motion');
+  btnMotion.setAttribute('aria-pressed', on);
+  btnMotion.setAttribute('aria-label', on ? 'Ativar animações' : 'Reduzir animações');
+});
+
+/* ─── WATER METER ANIMATION ─── */
+const waterFill  = document.getElementById('waterFill');
+const waterLabel = document.getElementById('waterLabel');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      let val = 0;
+      const timer = setInterval(() => {
+        val += 1;
+        waterFill.style.height = val + '%';
+        waterLabel.textContent = val + '%';
+        if (val >= 74) clearInterval(timer);
+      }, 20);
+      observer.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+observer.observe(document.getElementById('waterMeter'));
+
+/* ─── TABS ─── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => { p.classList.remove('active'); });
+    btn.setAttribute('aria-selected','true');
+    document.getElementById(btn.getAttribute('aria-controls')).classList.add('active');
+  });
+});
+
+/* ─── QUIZ ─── */
+const questions = [
+  {
+    q: 'Qual porcentagem da água tratada é desperdiçada no Brasil antes de chegar às casas?',
+    opts: ['10%', '26%', '45%', '5%'],
+    ans: 1,
+    ok: 'Correto! O Brasil perde cerca de 26% da água tratada por vazamentos e infraestrutura precária (SNIS 2022).',
+    err: 'Não exatamente. O Brasil perde cerca de 26% — uma das maiores taxas do mundo.'
+  },
+  {
+    q: 'Uma torneira pingando desperdiça em média quantos litros por dia?',
+    opts: ['5 litros', '46 litros', '100 litros', '200 litros'],
+    ans: 1,
+    ok: 'Isso mesmo! Uma torneira pingando pode desperdiçar até 46 litros por dia. Pequenos vazamentos importam.',
+    err: 'A resposta correta é 46 litros por dia — o equivalente a dois banhos curtos!'
+  },
+  {
+    q: 'Quanto da água usada no Brasil vai para a agricultura?',
+    opts: ['30%', '50%', '70%', '90%'],
+    ans: 2,
+    ok: 'Perfeito! Cerca de 70% do consumo de água no Brasil é para uso agrícola e pecuário.',
+    err: 'A resposta é 70%. A agricultura é a maior consumidora de água do país.'
+  },
+  {
+    q: 'Qual técnica de irrigação é a mais eficiente em economia de água?',
+    opts: ['Inundação', 'Aspersão', 'Gotejamento', 'Sulco'],
+    ans: 2,
+    ok: 'Correto! O gotejamento leva água diretamente às raízes, economizando até 70% em relação à inundação.',
+    err: 'O gotejamento é a resposta certa — é a técnica mais eficiente, com perdas mínimas por evaporação.'
+  },
+  {
+    q: 'Quantos litros de água são necessários para produzir 1 kg de carne bovina?',
+    opts: ['500 litros', '1.000 litros', '3.000 litros', '5.000 litros'],
+    ans: 3,
+    ok: 'Incrível, mas verdadeiro! São necessários cerca de 5.000 litros para produzir apenas 1 kg de carne bovina.',
+    err: 'São 5.000 litros! A pecuária tem uma das maiores pegadas hídricas entre todas as atividades humanas.'
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('quiz-progress').textContent = `Pergunta ${current+1} de ${questions.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.setAttribute('aria-label', opt);
+    btn.addEventListener('click', () => answer(i));
+    opts.appendChild(btn);
+  });
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next').className = 'quiz-next';
+  answered = false;
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(b => b.setAttribute('disabled',''));
+  const fb = document.getElementById('quiz-feedback');
+  if (i === q.ans) {
+    opts[i].classList.add('correct');
+    score++;
+    fb.textContent = '✅ ' + q.ok;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.textContent = '❌ ' + q.err;
+    fb.className = 'quiz-feedback show err';
+  }
+  document.getElementById('quiz-next').className = 'quiz-next show';
+}
+
+document.getElementById('quiz-next-btn').addEventListener('click', () => {
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    document.getElementById('quiz-main').style.display = 'none';
+    const sb = document.getElementById('quiz-score');
+    sb.className = 'quiz-score-box show';
+    document.getElementById('quiz-score-num').textContent = score + '/' + questions.length;
+    const msgs = ['Continue estudando! A água agradece 💧', 'Bom começo! Você está aprendendo 🌊', 'Muito bem! Você sabe bastante sobre água 🐟', 'Excelente! Você é um guardião da água 🏆'];
+    const idx = score <= 1 ? 0 : score <= 3 ? 1 : score === 4 ? 2 : 3;
+    document.getElementById('quiz-score-msg').textContent = msgs[idx];
+  }
+});
+
+document.getElementById('quiz-restart').addEventListener('click', () => {
+  current = 0; score = 0;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-score').className = 'quiz-score-box';
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+
+</body>
+</html>
